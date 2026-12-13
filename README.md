@@ -54,6 +54,13 @@ Main sizes: 262 × 230 mm, 273 mm tall to the top of the mast head. Wheels Ø72 
 wheelbase 190 mm. The body is **88 mm above the ground**. The suspension is tested for rocker ±12° and
 bogie ±18°, which covers **rocks 30 mm high** under any wheel with all 6 wheels touching.
 
+### Studs that fit LEGO® bricks: 2 × 4 on top, 2 × 4 underneath
+
+- **On top: 8 studs** (2 × 4), standard 4.8 mm studs on the standard 8 mm brick grid, on the deck, between the high-gain antenna and the differential bar. Click on a 2 × 4 LEGO® brick or plate, or any bigger plate, and build on it.
+- **Underneath: 8 sockets** (2 × 4), under the middle of the body floor. They take the studs of a 2 × 4 brick or plate from below. (Studs pointing down can't print, because the floor lies on the print bed.)
+- Eight points hold far better than two, so the mount carries bigger builds: a rider, a sensor holder, a flag, a cargo box, a trailer hitch or your own add-on.
+- Too tight or too loose with your bricks? Change `STUD_D` (studs) or `SOCKET_D` (sockets) in `CAD/lego.py` and re-run the generator; the notes at the top of that file say which way to go. `check_fit.py` checks that both spots are flat and solid and that a 2 × 4 brick on them stays clear of everything that moves.
+
 ### 2D design sheet
 
 All views to scale with the main dimensions, and every part numbered (`Images/mars_2D_design_sheet.png`, or the `.svg` to zoom or print sharp):
@@ -443,4 +450,4 @@ robots or files, or using the code or designs commercially, needs written permis
 "NASA", "Curiosity" and "Perseverance" are named only to describe the style of the design. This is an
 independent hobby project and is not affiliated with or endorsed by NASA.
 
-Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino.
+Arduino is a trademark of Arduino SA. NAFSAN ROBOTICS is not connected with or endorsed by Arduino. LEGO® is a trademark of the LEGO Group, which does not sponsor or endorse this project.

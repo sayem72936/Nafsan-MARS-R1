@@ -18,6 +18,7 @@ import os
 import numpy as np
 
 import rover_generator as g
+import lego
 import scene
 import terrain
 
@@ -156,6 +157,14 @@ def main():
         clip = bar ^ g.box(-200, 200, -g.BODY_Y, g.BODY_Y, 0, 400)
         lo = min(lo, clip.bounding_box()[2] - g.Z_DECK)
     check(f"bar clears the deck for rocker -{RANGE_R}..{RANGE_R} deg (closest {lo:.1f} mm above the deck top)", not hit)
+
+    log("8. Brick mounts (fit LEGO(R) bricks): 2 x 4 studs on the deck, 2 x 4 sockets under the body")
+    others = []
+    poses = [None, scene.HERO_POSE, {"rocker": -RANGE_R}, {"rocker": RANGE_R}, scene.SPIN_POSE] + \
+        [{"pan": p, "tilt": t} for p in (-80, -40, 0, 40, 80) for t in (-30, 35)]
+    for i, pose in enumerate(poses):
+        others += [(f"{k} (pose {i})", m) for k, t, m, b in placed(pose) if k not in ("body", "deck")]
+    lego.mount_checks(check, g.deck(), g.ROOF_MOUNT, g.Z_DECK, g.body(), g.UNDER_MOUNT, g.BODY_Z0, others=others)
 
     log("=" * 60)
     if FAILS:

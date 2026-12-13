@@ -26,6 +26,7 @@ from functools import lru_cache
 import numpy as np
 from manifold3d import CrossSection, FillRule, JoinType, Manifold, OpType
 
+import lego
 import text3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -123,6 +124,10 @@ BATT_H = 21.0
 SWITCH = (-58.0, 25.0, 19.2, 13.2)               # KCD1 rocker cut-out in the deck (x, y, size x, size y)
 
 # ---- mast ----
+# ---- brick-compatible mounts (fit LEGO(R) bricks, see lego.py) ----
+ROOF_MOUNT = (-17.0, 0.0, 0.0)               # 2 x 4 studs on the deck, behind the differential bar (x, y, turn)
+UNDER_MOUNT = (0.0, 0.0, 0.0)                # 2 x 4 sockets under the body floor
+
 MAST_X, MAST_Y = 50.0, -32.0                     # front right, like Perseverance's mast
 Z_PAN0 = BODY_Z1 - (FL_Z + FL_T)                 # pan servo case bottom (hangs under the deck): 129.6
 Z_PANHORN = Z_PAN0 + HORN_TOP                    # 162
@@ -550,7 +555,7 @@ def body():
     t = _side_text()
     if t is not None:
         cut.append(t)
-    return m - union(cut)
+    return lego.cut_sockets(m - union(cut), UNDER_MOUNT[0], UNDER_MOUNT[1], BODY_Z0, UNDER_MOUNT[2])
 
 
 def l298_holes():
@@ -600,7 +605,7 @@ def deck():
     badge = deck_badge()
     if badge is not None:
         cut.append(extrude(badge, Z_DECK - ENGRAVE, Z_DECK + 1))
-    return m - union(cut)
+    return lego.add_studs(m - union(cut), ROOF_MOUNT[0], ROOF_MOUNT[1], Z_DECK, ROOF_MOUNT[2])
 
 
 # ---------- mast (in the mast frame: origin on the pan axis at z = 0, facing +x) ----------

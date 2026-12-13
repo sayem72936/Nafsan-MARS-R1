@@ -59,5 +59,14 @@ NAFSAN MARS R1 - fit report
   [ok] 30 mm rocks stay inside the tested range (rocker 12, bogie 18 deg)
 7. Differential bar
   [ok] bar clears the deck for rocker -12..12 deg (closest 2.1 mm above the deck top)
+8. Brick mounts (fit LEGO(R) bricks): 2 x 4 studs on the deck, 2 x 4 sockets under the body
+  [ok] roof studs: 8 points (2 x 4) on the 8 mm brick grid
+  [ok] under sockets: 8 points (2 x 4) on the 8 mm brick grid
+  [ok] roof under the 2 x 4 studs is flat and solid  100.0 %
+  [ok] floor over the 2 x 4 sockets is solid (blind holes)  100.0 %
+  [ok] 2 x 4 brick clicks onto the roof studs and sits flat  0.00 mm3
+  [ok] 2 x 4 brick in the under sockets sits flat on the floor  0.00 mm3
+  [ok] 2 x 4 brick on the roof mount is clear of the rest of the robot  840 parts / poses tested
+  [ok] 2 x 4 brick on the under mount is clear of the rest of the robot  840 parts / poses tested
 ============================================================
 ALL CHECKS PASSED
