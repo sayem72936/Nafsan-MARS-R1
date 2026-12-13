@@ -72,7 +72,7 @@ All views to scale with the main dimensions, and every part numbered (`Images/ma
 | 4 | MG90S micro servo (metal gears), with the double-arm horn and screws | Steering. SG90 works, but MG90S hold the wheels straighter. |
 | 2 | SG90 micro servo, with the single-arm horn and screws | Mast pan + tilt |
 | 1 | HC-SR04 ultrasonic sensor | The eyes, in the mast head |
-| 1 | HC-05 or HC-06 Bluetooth module | |
+| 1 | Bluetooth module: **HC-05 / HC-06** (Android only) **or HM-10** (iPhone and Android) | |
 | 1 | 2 × 18650 battery holder + 2 × **protected** 18650 cells | 7.4 V. The rover does not measure the battery: use cells with a protection circuit. |
 | 1 | 5 V buck converter, **3 A or more** (MP1584EN 3 A, a 5 V 3 A UBEC, or an XL4015) | Powers the 6 servos, the HC-05 and the headlights |
 | 1 | Small perfboard (about 50 × 30 mm) + 6 × 3-pin and 6 × 1-pin male headers | The servo power board (see the wiring diagram) |
@@ -193,6 +193,9 @@ are chosen so the jumper wires do not cross (except one).
 | OUT1 / OUT2 | The 3 **left** motors in parallel | All red wires in OUT1, all black in OUT2 |
 | OUT3 / OUT4 | The 3 **right** motors in parallel | All red wires in OUT3, all black in OUT4 |
 
+**HM-10 instead of the HC-05 (for iPhones):** connect it exactly the same way: the same four wires on the same pins, with the same divider on RXD, at the same 9600 baud. The Arduino code doesn't change. Choose an HM-10 (or a BT05 / JDY-08 clone) on a breakout board marked VCC 3.6–6 V, so it can run from 5 V.
+
+
 Why these pins: the Servo library takes over the timer of D9/D10 and the buzzer (`tone()`) the timer of
 D3/D11, so D5 and D6 are the only PWM pins left for the motors.
 
@@ -312,7 +315,7 @@ robot arm onto the front wall with 2 × M3 × 10.
 
 1. Open `Arduino/NafsanMarsR1/NafsanMarsR1.ino` in the Arduino IDE (the `Servo` library is built in).
 2. Board: **Arduino Uno**.
-3. **Unplug the HC-05 (or its TXD wire) while uploading.** It shares D0/D1 with USB. Plug it back in after.
+3. **Unplug the HC-05 / HM-10 (or its TXD wire) while uploading.** It shares D0/D1 with USB. Plug it back in after.
 4. Upload. You can test without the phone: open the Serial Monitor at 9600 baud and type `C`, `F`, `S`.
 
 **Behaviour**
@@ -358,7 +361,7 @@ for the mast: `P` must turn the head left (`PAN_DIR`), `U` must look up (`TILT_D
 `INVERT_LEFT` / `INVERT_RIGHT` to `true`. If one single wheel turns the wrong way, swap that motor's
 wires: in a parallel group all 3 must turn the same way.
 
-## 9. Phone app (Android)
+## 9. Phone app (Android, or iPhone with an HM-10)
 
 | | |
 |---|---|
@@ -375,6 +378,21 @@ The screen has:
 
 To change the app, edit `PhoneApp/build_aia.py` and run it; `PhoneApp/app_preview.py` redraws the
 picture above.
+
+### iPhone, or Android with an HM-10: the NAFSAN Robots app
+
+iPhones can't talk to an HC-05 / HC-06; Apple only lets apps use Bluetooth LE. Fit an **HM-10** module instead
+(see Wiring) and use the free **NAFSAN Robots** app (coming to the App Store and Google Play). It also works on
+Android.
+
+1. Switch the robot on. **Don't** pair the HM-10 in the phone's Bluetooth settings, because the app connects to
+   it directly.
+2. Open **NAFSAN Robots**. Pick **MARS Rover** as the robot and **Arduino** as the brain, then pick
+   **HM-10** as the Bluetooth module.
+3. Tap **CONNECT**, wait a few seconds and tap **HMSoft** (or **BT05**) in the list. The status turns green,
+   and the HM-10's LED stops blinking.
+
+The robot's controls are the same as in the Android app above.
 
 ## 10. Changing the design
 
@@ -413,6 +431,7 @@ python build_guide_pdf.py      # this README -> "NAFSAN MARS R1 - Build Guide.pd
 | The rover stops by itself when driving forward | The wall stop: something is closer than 15 cm in front of the eyes (or the mast is looking at the deck: centre it with `N`). |
 | The body leans or the suspension is stiff | The pivot nuts are too tight. Loosen them until the rockers and bogies swing by their own weight. |
 | Slows down after a while | The cells are getting empty. The rover does not measure the battery: recharge when it gets slow. |
+| The app can't find the HM-10 | Turn Bluetooth on, and on Android also allow "Nearby devices" (on older phones, Location). The module shows as **HMSoft**, **BT05** or **JDY-08**; don't pair it in Settings. Its LED blinks while waiting and stays on once connected. |
 
 ## Licence
 
